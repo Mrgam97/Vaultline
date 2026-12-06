@@ -163,24 +163,23 @@ P-01 – P-08 from requirements, plus:
 
 ## 3. Attack tree: one client sees another client's data
 
-```
-ROOT: Kestrel user obtains Saffron Lane data
-├── 1. Through the API
-│   ├── 1.1 Swap an object ID ............................ FR-03, SR-02 (object-level checks) + SR-03 (data-layer lock)
-│   ├── 1.2 Send a different client ID ................... FR-04, SR-01
-│   └── 1.3 Exploit a query bug .......................... SR-03 (data-layer lock catches it)
-├── 2. Through documents or certificates
-│   ├── 2.1 Guess or reuse a download link ............... SR-14
-│   └── 2.2 Read a shared cache, queue or generated file . SR-04 (all derived stores scoped)
-├── 3. Through the AI assistant
-│   ├── 3.1 Ask about the other client ................... SR-07 (retrieval scoped) + SR-03-equivalent at retrieval
-│   ├── 3.2 Hidden instruction in a document ............. SR-08, SR-09, SR-10
-│   └── 3.3 Through a staff conversation spanning clients  SR-06 (one client per conversation)
-├── 4. Through a compromised account
-│   ├── 4.1 Take over a staff account with multi-client access  SR-15, SR-16
-│   └── 4.2 Insider uses legitimate staff access .......... SR-17, SR-18, SR-19
-└── 5. Through the pipeline or an operator ............... SR-24, SR-25, SR-26
-```
+**Root: Kestrel user obtains Saffron Lane data**
+
+- 1. Through the API
+  - 1.1 Swap an object ID — controls: FR-03, SR-02 (object-level checks) + SR-03 (data-layer lock)
+  - 1.2 Send a different client ID — controls: FR-04, SR-01
+  - 1.3 Exploit a query bug — controls: SR-03 (data-layer lock catches it)
+- 2. Through documents or certificates
+  - 2.1 Guess or reuse a download link — controls: SR-14
+  - 2.2 Read a shared cache, queue or generated file — controls: SR-04 (all derived stores scoped)
+- 3. Through the AI assistant
+  - 3.1 Ask about the other client — controls: SR-07 (retrieval scoped) + SR-03-equivalent at retrieval
+  - 3.2 Hidden instruction in a document — controls: SR-08, SR-09, SR-10
+  - 3.3 Through a staff conversation spanning clients — controls: SR-06 (one client per conversation)
+- 4. Through a compromised account
+  - 4.1 Take over a staff account with multi-client access — controls: SR-15, SR-16
+  - 4.2 Insider uses legitimate staff access — controls: SR-17, SR-18, SR-19
+- 5. Through the pipeline or an operator — controls: SR-24, SR-25, SR-26
 
 Every leaf has at least two controls before sign-off (Never rule: no single control on the company-ending path).
 
@@ -219,7 +218,7 @@ Every leaf has at least two controls before sign-off (Never rule: no single cont
 | SD-02 | **Critical** | FR-17, FR-28, NFR-29 | Staff can use the assistant, but nothing stops one conversation drawing on several clients. A hidden instruction in one client's document could then steer answers that include another client's data | SR-06: every assistant conversation, including staff ones, is bound to exactly one client; switching client starts a new conversation | Cross-client leakage through the AI path, via the staff side |
 | SD-03 | High | FR-20 | Answers could carry links or images that send data to an outside address when rendered | SR-10: answers are rendered as plain text plus citations; links only to Vaultline document references; no remote images | Data exfiltration through a single crafted document |
 | SD-04 | High | FR-13, AS-14 | Auto-issued certificates carry a licensed producer's authorisation and are an attractive fraud target | SR-13: each certificate has a unique reference and integrity protection; brokers can verify any certificate against the register | Forged certificates attributed to Vaultline; licensing and liability exposure |
-| SD-05 | High | FR-33, US-17 | One broker can key and verify the same policy, so an error or fraud goes straight into auto-issued certificates | SR-12: four-eyes verification (keyer ≠ verifier) for any policy that will auto-issue | Wrong certificates issued at scale with Vaultline's authorisation |
+| SD-05 | High | FR-33, US-17 | One broker can key and verify the same policy, so an error or fraud goes straight into auto-issued certificates | SR-12: four-eyes verification (keyer different from verifier) for any policy that will auto-issue | Wrong certificates issued at scale with Vaultline's authorisation |
 | SD-06 | High | FR-01, FR-02, NFR-23 | "Second factor" allows weak factors; staff have multi-client reach | SR-15: phishing-resistant MFA for all staff and Client Admins; SR-16: re-authentication for sensitive actions and new-device alerts | Staff takeover gives one attacker many clients' data |
 | SD-07 | High | FR-05 | Invitations could be used to keep or gain access after a takeover | SR-20: invites bound to email, single-use, 72 h expiry, other Client Admins notified | Persistent attacker access to a client |
 | SD-08 | High | FR-23, FR-24 | Malicious files and data files target staff machines, the extractor and the AI | SR-21: files processed in an isolated step, active content stripped, formulas neutralised on import and export | Staff compromise; poisoned knowledge |
@@ -236,7 +235,7 @@ Every leaf has at least two controls before sign-off (Never rule: no single cont
 | SD-19 | Medium | INF-09 | The AI provider's data handling isn't required (training use, retention, region) | SR-29: AI service must not retain or train on Vaultline data and must process in the US | Client data leaves Vaultline's control |
 | SD-20 | Low | NFR-30, INF-08 | Notification emails can be spoofed for phishing | SR-30: authenticated sending domain; emails never ask for credentials | Phishing using Vaultline's name |
 | SD-21 | Low | — | Browser protections not stated | SR-31: standard security headers and content security policy | Clickjacking or script injection risk |
-| SD-22 | Medium | Withdrawn backlog | The earlier draft placed the data-layer lock after certificate features. Controls must come before the features they protect | Release gate RG-01 (section 9) | Tenant-data features ship with one lock |
+| SD-22 | Medium | Withdrawn backlog | The earlier draft placed the data-layer lock after certificate features. Controls must come before the features they protect | Release gate RG-01 (section 9) | Client-data features ship with one lock |
 | SD-23 | High | D-08, EA-01 | Build 1 already handles client data and AI retrieval with unreviewed controls | Security review of Build 1 against SR-01 – SR-10 before further build | Unknown leak paths already in the code |
 
 ---

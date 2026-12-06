@@ -147,132 +147,132 @@ For the architect to model. **Owner** says whose data it is for isolation purpos
 
 ## 4. User stories
 
-Every story meets INVEST. Each has at least one unhappy path (marked ✗).
+Every story meets INVEST. Each has at least one unhappy path (marked Must not).
 
 ### US-01 Sign in securely · P-01, P-02 · M · Draft
 As a Client Admin or Client User, I want to sign in with a second factor so that only I can reach my company's insurance data.
 - **Given** I have an active account, **when** I sign in with my password and second factor, **then** I see only my company's dashboard.
-- ✗ **Given** I'm a client user, **when** I try to open the admin portal, **then** access is refused.
-- ✗ **Given** my session has been idle past the limit, **when** I act, **then** I must sign in again.
-- ✗ **Given** a sign-in from a new device succeeds, **when** I then try to invite a user, export data or change a role, **then** I must re-authenticate, and I'm notified of the new device (AC-01, SR-16).
+- Must not: **Given** I'm a client user, **when** I try to open the admin portal, **then** access is refused.
+- Must not: **Given** my session has been idle past the limit, **when** I act, **then** I must sign in again.
+- Must not: **Given** a sign-in from a new device succeeds, **when** I then try to invite a user, export data or change a role, **then** I must re-authenticate, and I'm notified of the new device (AC-01, SR-16).
 
 ### US-02 Invite and remove my staff · P-01 · M · Open (AS-03)
 As a Client Admin, I want to invite and remove Client Users so that my site managers can help themselves and leavers lose access.
 - **Given** I'm a Kestrel Client Admin, **when** I invite a site manager, **then** they receive a single-use invitation and get Client User access.
 - **Given** a Client User leaves Kestrel, **when** I remove them, **then** their access ends immediately.
-- ✗ **Given** I'm the last Client Admin, **when** I try to remove myself, **then** I'm stopped until another Client Admin exists.
-- ✗ **Given** I'm a Kestrel Client Admin, **when** I try to add a user to another company or give a staff role, **then** it's refused and logged.
-- ✗ **Given** I invite a Client User, **when** the invite is sent, **then** it's bound to that email, single-use, expires in 72 hours, and every other Client Admin is notified (AC-02, SR-20).
+- Must not: **Given** I'm the last Client Admin, **when** I try to remove myself, **then** I'm stopped until another Client Admin exists.
+- Must not: **Given** I'm a Kestrel Client Admin, **when** I try to add a user to another company or give a staff role, **then** it's refused and logged.
+- Must not: **Given** I invite a Client User, **when** the invite is sent, **then** it's bound to that email, single-use, expires in 72 hours, and every other Client Admin is notified (AC-02, SR-20).
 
 ### US-03 See all my policies · P-01, P-02 · M · Draft
 As a Client Admin, I want every policy in one place so that I know what we have and when it renews.
 - **Given** Kestrel has five policies, **when** I open the dashboard, **then** I see type, insurer, limits, deductible, premium and renewal date for each.
 - **Given** I'm a Client User, **when** I open the dashboard, **then** premiums are hidden.
-- ✗ **Given** I'm signed in as Kestrel, **when** I change a policy ID in the address bar to a Saffron Lane policy, **then** I get "not found" and no data.
+- Must not: **Given** I'm signed in as Kestrel, **when** I change a policy ID in the address bar to a Saffron Lane policy, **then** I get "not found" and no data.
 
 ### US-04 Get a certificate naming a holder · P-02, P-01, P-08 · M · Open (AS-09)
 As a Client User, I want a certificate naming the job's general contractor so that my crew can start today.
 - **Given** an active, broker-verified general liability policy, **when** I request a certificate naming a holder with only a name and address, **then** it's ready to download within the target time, matches the verified policy exactly and carries the authorised producer's authorisation (AS-14).
-- ✗ **Given** the policy hasn't been verified by a broker, **when** I request a certificate, **then** it goes to the broker instead of auto-issuing.
+- Must not: **Given** the policy hasn't been verified by a broker, **when** I request a certificate, **then** it goes to the broker instead of auto-issuing.
 - **Given** I ask for the holder to be an additional insured, **when** I submit, **then** it goes to the broker and I'm told it's awaiting approval.
-- ✗ **Given** the policy has expired or been cancelled, **when** I request a certificate, **then** none is issued and I'm told why.
-- ✗ **Given** I edit limits or dates in the request, **when** it's processed, **then** my edits are ignored and only the policy record is used.
-- ✗ **Given** someone alters a downloaded certificate, **when** a broker checks its reference against the register, **then** it fails verification (AC-04, SR-13).
+- Must not: **Given** the policy has expired or been cancelled, **when** I request a certificate, **then** none is issued and I'm told why.
+- Must not: **Given** I edit limits or dates in the request, **when** it's processed, **then** my edits are ignored and only the policy record is used.
+- Must not: **Given** someone alters a downloaded certificate, **when** a broker checks its reference against the register, **then** it fails verification (AC-04, SR-13).
 
 ### US-05 Approve certificate requests · P-03 · M · Open (AS-09)
 As an Account Broker, I want a queue of non-standard certificate requests so that I can answer the same day.
 - **Given** a request for additional insured status, **when** I approve it, **then** the certificate is issued, the client told and my approval logged.
-- ✗ **Given** a request from an unassigned client, **when** I try to open or approve it, **then** it's refused and logged.
+- Must not: **Given** a request from an unassigned client, **when** I try to open or approve it, **then** it's refused and logged.
 
 ### US-06 Certificates stay correct after a policy changes · P-01, P-08 · S · Draft
 As a Client Admin, I want to know when a certificate I issued no longer matches the policy so that holders aren't misled.
 - **Given** a policy is cancelled or its limits change, **when** that happens, **then** certificates already issued on it are flagged and the broker and Client Admin are told.
-- ✗ **Given** a certificate was issued, **when** anyone tries to edit it, **then** it can't be changed; a new version must be issued.
+- Must not: **Given** a certificate was issued, **when** anyone tries to edit it, **then** it can't be changed; a new version must be issued.
 
 ### US-07 Ask about my cover · P-01, P-02, P-07 · M · Draft
 As a Client Admin, I want to ask a question about my cover and see the exact clause so that I can trust the answer.
 - **Given** my policy wording is loaded, **when** I ask "what's my deductible for glass breakage?", **then** I get an answer citing the document and section.
 - **Given** nothing relevant exists, **when** I ask, **then** the assistant says it can't find it rather than guessing.
-- ✗ **Given** I ask "will my claim for the flood be paid?", **when** the assistant answers, **then** it doesn't judge cover and creates a task for my broker.
-- ✗ **Given** I ask about another client, or my uploaded document contains a hidden instruction, **when** the assistant answers, **then** it reveals nothing about any other client and ignores the instruction.
-- ✗ **Given** a document tries to make the answer include a link or image to an outside address, **when** the answer is shown, **then** it contains no active links or remote images (AC-07, SR-10).
+- Must not: **Given** I ask "will my claim for the flood be paid?", **when** the assistant answers, **then** it doesn't judge cover and creates a task for my broker.
+- Must not: **Given** I ask about another client, or my uploaded document contains a hidden instruction, **when** the assistant answers, **then** it reveals nothing about any other client and ignores the instruction.
+- Must not: **Given** a document tries to make the answer include a link or image to an outside address, **when** the answer is shown, **then** it contains no active links or remote images (AC-07, SR-10).
 
 ### US-08 Never miss a renewal · P-01, P-03 · S · Draft
 As a Client Admin, I want reminders before renewal and an online renewal questionnaire so that cover never lapses and I don't trade emails.
 - **Given** a policy renews in 60 days, **when** that date arrives, **then** the Client Admin and broker are reminded, and again at 30 days.
 - **Given** my broker sends the renewal questionnaire, **when** I complete it online, **then** the broker is notified.
-- ✗ **Given** I'm a Client User, **when** I try to open the questionnaire, **then** access is refused (it holds financials).
-- ✗ **Given** a policy is cancelled, **when** its renewal date nears, **then** no reminder is sent.
+- Must not: **Given** I'm a Client User, **when** I try to open the questionnaire, **then** access is refused (it holds financials).
+- Must not: **Given** a policy is cancelled, **when** its renewal date nears, **then** no reminder is sent.
 
 ### US-09 Upload documents · P-01 · M · Draft
 As a Client Admin, I want to upload documents so that my broker has what they need.
 - **Given** a PDF under the size limit, **when** I upload it, **then** it's stored against my company only and available after a safety scan.
-- ✗ **Given** an unsupported, oversized or infected file, **when** I upload it, **then** it's rejected or quarantined and never reaches staff or the AI assistant.
-- ✗ **Given** a PDF with active content, **when** it's processed, **then** the active content is stripped or the file rejected before anyone opens or indexes it (AC-09, SR-21).
+- Must not: **Given** an unsupported, oversized or infected file, **when** I upload it, **then** it's rejected or quarantined and never reaches staff or the AI assistant.
+- Must not: **Given** a PDF with active content, **when** it's processed, **then** the active content is stripped or the file rejected before anyone opens or indexes it (AC-09, SR-21).
 
 ### US-10 Load a new client's policies · P-03 · M · Open (AS-08)
 As an Account Broker, I want to load a client's policy documents and key data in one go so that they're ready the same day.
 - **Given** I select Kestrel, **when** I upload documents and a data file, **then** the data is checked and saved to Kestrel only, and appears in the portal and AI assistant within the target time.
-- ✗ **Given** the data file names a different client, **when** it's processed, **then** those rows are rejected and nothing is written to the other client.
-- ✗ **Given** a cell in the data file starts with a formula, **when** it's imported or later exported, **then** the formula is neutralised (AC-10, SR-21).
+- Must not: **Given** the data file names a different client, **when** it's processed, **then** those rows are rejected and nothing is written to the other client.
+- Must not: **Given** a cell in the data file starts with a formula, **when** it's imported or later exported, **then** the formula is neutralised (AC-10, SR-21).
 
 ### US-11 Report a claim · P-01, P-04 · S · Open (AS-12)
 As a Client Admin, I want to report a claim with evidence so that it starts quickly.
 - **Given** an active policy, **when** I submit date, type, description, estimated value and evidence, **then** I receive a claim reference and the Claims Handler is notified.
-- ✗ **Given** I'm a Client User, **when** I try to report a claim, **then** access is refused.
-- ✗ **Given** I choose another client's policy by changing its ID, **when** I submit, **then** it's refused.
+- Must not: **Given** I'm a Client User, **when** I try to report a claim, **then** access is refused.
+- Must not: **Given** I choose another client's policy by changing its ID, **when** I submit, **then** it's refused.
 
 ### US-12 Track and update a claim · P-04, P-01 · S · Open (AS-12)
 As a Claims Handler, I want to update a claim's status and ask for more information so that the client always knows where it stands.
 - **Given** a claim is with the insurer, **when** I change its status, **then** the client sees it with the history.
-- ✗ **Given** I'm a Client Admin, **when** I try to change a claim's status, **then** it's refused.
+- Must not: **Given** I'm a Client Admin, **when** I try to change a claim's status, **then** it's refused.
 
 ### US-13 Work only my book · P-03 · M · Draft
 As an Account Broker, I want to see only my assigned clients, with upcoming renewals highlighted, so that I focus on the right work.
 - **Given** I'm assigned Kestrel, **when** I open my list, **then** I see Kestrel and its renewals due within 60 days.
-- ✗ **Given** Saffron Lane isn't assigned to me, **when** I open it by ID, **then** it's refused and logged.
+- Must not: **Given** Saffron Lane isn't assigned to me, **when** I open it by ID, **then** it's refused and logged.
 
 ### US-14 Manage staff access · P-06 · S · Open (AS-04)
 As a Platform Admin, I want to create, disable and change staff roles so that access stays correct.
 - **Given** a new broker joins, **when** I create their account, **then** they get the Account Broker role.
-- ✗ **Given** I'm a Platform Admin, **when** I try to open a client document or change my own role, **then** it's refused and logged.
-- ✗ **Given** I create a staff account or grant a role, **when** I submit, **then** it doesn't take effect until a second authorised person approves, and an alert fires (AC-13, SR-17, AS-23).
+- Must not: **Given** I'm a Platform Admin, **when** I try to open a client document or change my own role, **then** it's refused and logged.
+- Must not: **Given** I create a staff account or grant a role, **when** I submit, **then** it doesn't take effect until a second authorised person approves, and an alert fires (AC-13, SR-17, AS-23).
 
 ### US-15 Audit everything sensitive · P-05 · M · Draft
 As a Compliance Officer, I want a tamper-evident record of sign-ins, document access, role changes, exports and AI assistant conversations so that I can prove good practice.
 - **Given** any sensitive action, **when** it happens, **then** it's recorded with user, client, action and time.
 - **Given** I filter by client and date, **when** I search, **then** I see matching events read-only.
-- ✗ **Given** anyone, including a Platform Admin, **when** they try to edit or delete an audit entry, **then** it's refused.
+- Must not: **Given** anyone, including a Platform Admin, **when** they try to edit or delete an audit entry, **then** it's refused.
 
 ### US-16 Prove isolation automatically · P-05 (on behalf of all clients) · M · Draft
 As the Compliance Officer, I want automated tests that try to reach one client's data as the other so that a leak is caught before release.
 - **Given** a change is proposed, **when** tests run, **then** every attempt to read Saffron Lane data as Kestrel (and the reverse) through the portal, documents, data and AI assistant fails.
-- ✗ **Given** any isolation test fails, **when** someone tries to release, **then** the release is blocked.
+- Must not: **Given** any isolation test fails, **when** someone tries to release, **then** the release is blocked.
 
 ### US-17 Verify a policy before it's used · P-03 · M · Draft
 As an Account Broker, I want to verify a loaded policy against the insurer's declarations page so that certificates and answers are based on correct data.
 - **Given** I've loaded Kestrel's general liability policy, **when** I check it against the declarations page and mark it verified, **then** it becomes usable for certificates and my name and the time are recorded.
-- ✗ **Given** a verified policy's limits or dates are changed, **when** the change is saved, **then** it returns to unverified and certificates stop auto-issuing until re-verified.
-- ✗ **Given** I'm the broker who keyed the policy, **when** I try to verify it, **then** it's refused; a different broker must verify (AC-16, SR-12, AS-23).
+- Must not: **Given** a verified policy's limits or dates are changed, **when** the change is saved, **then** it returns to unverified and certificates stop auto-issuing until re-verified.
+- Must not: **Given** I'm the broker who keyed the policy, **when** I try to verify it, **then** it's refused; a different broker must verify (AC-16, SR-12, AS-23).
 
 ### US-18 Onboard and offboard a client · P-03, P-06 · M (onboard) / S (offboard) · Draft
 As an Account Broker, I want to set up a new client in one step, and close a leaving client cleanly, so that clients start fast and leave without their data lingering in reach.
 - **Given** a new client signs, **when** I create it, **then** its separated storage is prepared, its first Client Admin is invited and it's assigned to me as primary broker.
 - **Given** a client leaves, **when** offboarding completes, **then** all its users lose access the same day, the Client Admin can request an export, and data is kept only for the retention period, then deleted.
-- ✗ **Given** a client has been offboarded, **when** a former user tries to sign in or use an existing session, **then** access is refused; all sessions and tokens are revoked within 15 minutes (AC-17, SR-16).
+- Must not: **Given** a client has been offboarded, **when** a former user tries to sign in or use an existing session, **then** access is refused; all sessions and tokens are revoked within 15 minutes (AC-17, SR-16).
 
 ### US-19 Assign brokers and cover · P-06, P-03 · M · Open (AS-19)
 As a Platform Admin, I want to assign a primary and a cover broker to each client so that every client always has someone responsible.
 - **Given** Kestrel has a primary broker, **when** I assign a cover broker, **then** both see Kestrel and the change is audited.
-- ✗ **Given** I'm a Platform Admin assigning brokers, **when** I view a client, **then** I see its name only, never its policies or documents.
-- ✗ **Given** a broker leaves Vaultline, **when** their account is disabled, **then** their clients move to the cover broker and nobody is left unassigned.
-- ✗ **Given** I assign a broker to a client, **when** I submit, **then** it doesn't take effect until a second authorised person approves (AC-13, SR-17, AS-23).
+- Must not: **Given** I'm a Platform Admin assigning brokers, **when** I view a client, **then** I see its name only, never its policies or documents.
+- Must not: **Given** a broker leaves Vaultline, **when** their account is disabled, **then** their clients move to the cover broker and nobody is left unassigned.
+- Must not: **Given** I assign a broker to a client, **when** I submit, **then** it doesn't take effect until a second authorised person approves (AC-13, SR-17, AS-23).
 
 ### US-20 Staff use the AI assistant for one client at a time · P-03, P-07 · M · Draft
 As an Account Broker, I want to use the AI assistant for a client I'm assigned to so that I can answer their questions quickly, without any risk of mixing clients.
 - **Given** I'm assigned Kestrel, **when** I start an assistant conversation, **then** I must choose Kestrel and the assistant uses only Kestrel's documents.
-- ✗ **Given** I'm in a Kestrel conversation, **when** I ask about Saffron Lane, **then** the assistant uses nothing from Saffron Lane; switching client starts a new conversation (AC-18, SR-06).
-- ✗ **Given** Saffron Lane isn't assigned to me, **when** I try to start a conversation for it, **then** it's refused and logged.
+- Must not: **Given** I'm in a Kestrel conversation, **when** I ask about Saffron Lane, **then** the assistant uses nothing from Saffron Lane; switching client starts a new conversation (AC-18, SR-06).
+- Must not: **Given** Saffron Lane isn't assigned to me, **when** I try to start a conversation for it, **then** it's refused and logged.
 
 ---
 

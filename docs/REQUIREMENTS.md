@@ -56,7 +56,7 @@ Every requirement has a **Must NOT** column: what a user must not be able to do.
 | FR-01 | Clients sign in with email and password plus MFA through the client Cognito pool | CA | M | A client account must not sign in to the admin portal | KAN-12 |
 | FR-02 | Staff sign in through a separate Cognito pool with MFA, and reach the admin portal only through AWS Verified Access | AB, CH, CO, PA | M | Staff must not reach the admin portal from an untrusted device or network | KAN-13 |
 | FR-03 | Every API call is checked against the role permission matrix; anything not explicitly allowed is denied | All | M | No user can call an endpoint their role doesn't allow, even by crafting the request by hand | KAN-14 |
-| FR-04 | The tenant is taken only from the signed-in user's token | All | M | A user must not switch tenant by changing an ID, parameter, header or chat message | KAN-28 |
+| FR-04 | The client is taken only from the signed-in user's token | All | M | A user must not switch client by changing an ID, parameter, header or chat message | KAN-28 |
 | FR-05 | Platform Admin can create and disable staff accounts and assign roles | PA | S | PA must not read client documents or claims, or change their own role | KAN-15 |
 | FR-31 | Client Admin invites, edits and removes Client Users for their own company | CA | M | A Client Admin must not add users to another company or grant any staff role | – |
 | FR-32 | Client User can view policies (without premiums) and download or request certificates | CU | M | A Client User must not see premiums or financial details, report claims, upload documents or manage users | – |
@@ -143,8 +143,8 @@ Every requirement has a **Must NOT** column: what a user must not be able to do.
 
 | ID | Category | Requirement | Target / measure | How we verify | Priority |
 |---|---|---|---|---|---|
-| NFR-01 | Security – tenant isolation | No client can access another client's data through any route: API, storage, search, chatbot or exports | 0 cross-tenant reads in the automated isolation suite | Isolation suite (KAN-30) runs on every pull request and blocks merge on failure | M |
-| NFR-02 | Security – defence in depth | Isolation is enforced in at least two independent layers | App-layer tenant check **and** Aurora Row-Level Security **and** a separate S3 bucket, KMS key and knowledge base per client | Code review plus a test that bypasses the app layer and still gets 0 rows | M |
+| NFR-01 | Security – client isolation | No client can access another client's data through any route: API, storage, search, chatbot or exports | 0 cross-client reads in the automated isolation suite | Isolation suite (KAN-30) runs on every pull request and blocks merge on failure | M |
+| NFR-02 | Security – defence in depth | Isolation is enforced in at least two independent layers | App-layer client check **and** Aurora Row-Level Security **and** a separate S3 bucket, KMS key and knowledge base per client | Code review plus a test that bypasses the app layer and still gets 0 rows | M |
 | NFR-03 | Security – authentication | MFA for every user; sessions expire | MFA 100%; idle timeout 15 min (admin), 30 min (client); tokens ≤ 1 h | Cognito configuration review, end-to-end test | M |
 | NFR-04 | Security – encryption | Data encrypted in transit and at rest | TLS 1.2+ everywhere; KMS encryption on Aurora, S3 and logs | AWS Config rules, Security Hub | M |
 | NFR-05 | Security – secrets | No secrets in code, tickets, pages or logs | 0 findings from secret scanning | GitHub secret scanning in CI | M |
@@ -163,14 +163,14 @@ Every requirement has a **Must NOT** column: what a user must not be able to do.
 | NFR-18 | Accessibility | Usable by people with disabilities | WCAG 2.2 AA | Automated accessibility tests plus a manual keyboard and screen-reader check | S |
 | NFR-19 | Usability | A new Client Admin can find and download a certificate without help | ≤ 3 clicks from sign-in; task success ≥ 90% in user testing | Moderated usability test (5 users) | S |
 | NFR-20 | Browser support | Works on current browsers and mobile | Latest 2 versions of Chrome, Edge, Safari, Firefox; responsive down to 375 px | Playwright cross-browser tests | S |
-| NFR-21 | Observability | Problems and attacks are noticed quickly | Alerts within 5 min for repeated cross-tenant 403s, Guardrail blocks, error spikes and bulk downloads | GuardDuty, Security Hub, CloudWatch alarms to SNS | M |
+| NFR-21 | Observability | Problems and attacks are noticed quickly | Alerts within 5 min for repeated cross-client 403s, Guardrail blocks, error spikes and bulk downloads | GuardDuty, Security Hub, CloudWatch alarms to SNS | M |
 | NFR-22 | Maintainability | Code is consistent and tested | TypeScript strict mode; lint clean; ≥ 80% unit coverage on services; all infrastructure in AWS CDK | CI quality gates | S |
 | NFR-23 | Deployability | Repeatable, approved releases | All changes via pull request and pipeline; no manual console changes; Product Owner approval to deploy | GitHub branch protection, CDK diff in PR | M |
 | NFR-24 | Cost | Stays within course budget | ≤ $20 a month in dev; AWS Budget alert at 80% | AWS Budgets | M |
 | NFR-25 | Compliance | Aligns with US state insurance data security expectations (Virginia Bureau of Insurance) | Documented controls mapping; incident response steps written down | Compliance page in Confluence | S |
 | NFR-26 | Data residency | All data stays in the US | Every resource in us-east-1; Bedrock model invoked in a US region | AWS Config rule, CDK review | S |
 | NFR-28 | Performance – certificates | Standard certificate requests are fast | Auto-issued certificate ready ≤ 60 s from request; broker-approved requests answered within 4 business hours | Timing in end-to-end tests; broker queue SLA report | M |
-| NFR-29 | Tenant onboarding | Adding a client is automated and repeatable | New client (bucket, key, knowledge base, database records) provisioned ≤ 15 min with no manual console steps | Provisioning runbook test | S |
+| NFR-29 | Client onboarding | Adding a client is automated and repeatable | New client (bucket, key, knowledge base, database records) provisioned ≤ 15 min with no manual console steps | Provisioning runbook test | S |
 | NFR-30 | Correctness – certificates | Certificates match the policy | 0 certificates showing limits, dates or insurers that differ from the policy record | Automated comparison test on every generated certificate | M |
 | NFR-27 | Honesty (course) | Clearly fictional | Every page, seed file and sample PDF is labelled "SAMPLE – FICTIONAL" | Review checklist | M |
 
@@ -182,15 +182,15 @@ Horizon: **Now** = needed for the course build · **Next** = year 1 (about 50 cl
 
 | ID | Need | Horizon | Driver | What it means for the architecture |
 |---|---|---|---|---|
-| FI-01 | Automated tenant provisioning | Now | NFR-29, A-05 | Adding a client creates its bucket, KMS key, knowledge base and database records from one workflow, not by editing code |
-| FI-02 | Per-tenant AI retrieval at scale | Next | FR-23, NFR-01 | One knowledge base per client may hit AWS account quotas at hundreds of clients. Architect and security must choose between per-tenant knowledge bases (strong isolation) and a shared index with enforced tenant filters (cheaper, riskier) before year 1 |
+| FI-01 | Automated client provisioning | Now | NFR-29, A-05 | Adding a client creates its bucket, KMS key, knowledge base and database records from one workflow, not by editing code |
+| FI-02 | Per-client AI retrieval at scale | Next | FR-23, NFR-01 | One knowledge base per client may hit AWS account quotas at hundreds of clients. Architect and security must choose between per-client knowledge bases (strong isolation) and a shared index with enforced client filters (cheaper, riskier) before year 1 |
 | FI-03 | Certificate generation service | Now | FR-12, FR-33, NFR-28 | Server-side PDF generation from policy data on an ACORD 25-style template, with a certificate register |
 | FI-04 | Email delivery | Now | FR-09, FR-38 | Transactional email (for example Amazon SES) with verified sending domain |
 | FI-05 | Environments | Now: dev, test · Next: staging · Later: production | NFR-23 | Separate AWS accounts per environment under AWS Organizations from Next |
 | FI-06 | Insurer integrations | Later | A-03 | An integration layer (queue plus adapters) for insurer data feeds, kept separate from the portal |
 | FI-07 | E-signature | Later | FR-38 | Signing renewal questionnaires and broker forms |
-| FI-08 | Single sign-on for larger clients | Later | FR-01 | Federate client identity providers into Cognito per tenant |
-| FI-09 | Data growth and archiving | Next | NFR-11 | About 200 documents per client per year (about 100,000 a year at 500 clients); S3 lifecycle to archive storage, database partitioning by tenant |
+| FI-08 | Single sign-on for larger clients | Later | FR-01 | Federate client identity providers into Cognito per client |
+| FI-09 | Data growth and archiving | Next | NFR-11 | About 200 documents per client per year (about 100,000 a year at 500 clients); S3 lifecycle to archive storage, database partitioning by client |
 | FI-10 | Disaster recovery in the US | Next | NFR-16, NFR-26 | Backups and S3 replication to a second US region |
 | FI-11 | Broker reporting | Next | FR-20 | Book-of-business reports from a read replica, not the live database |
 | FI-12 | Mobile use on job sites | Now: responsive · Later: installable web app | FR-32 | Certificate request flow must work one-handed on a phone |
@@ -205,7 +205,7 @@ Horizon: **Now** = needed for the course build · **Next** = year 1 (about 50 cl
 | Admin portal | FR-20 – FR-22 | NFR-12, NFR-18 | KAN-6 |
 | Claims | FR-17 – FR-19 | NFR-12 | KAN-7 |
 | AI chatbot | FR-23 – FR-27 | NFR-07, NFR-08, NFR-13 | KAN-8 |
-| Tenant isolation and security | FR-04, FR-14, FR-26 | NFR-01, NFR-02, NFR-04, NFR-05, NFR-09, NFR-21 | KAN-9 |
+| Client isolation and security | FR-04, FR-14, FR-26 | NFR-01, NFR-02, NFR-04, NFR-05, NFR-09, NFR-21 | KAN-9 |
 | Compliance and audit | FR-28 – FR-30 | NFR-10, NFR-11, NFR-25, NFR-26 | KAN-10 |
 | Platform and DevOps | – | NFR-15 – NFR-17, NFR-22 – NFR-24 | KAN-11 |
 
@@ -217,4 +217,4 @@ Horizon: **Now** = needed for the course build · **Next** = year 1 (about 50 cl
 
 1. Confirm or overrule assumptions A-01 to A-06.
 2. Confirm retention periods (NFR-11) with the Compliance Lead.
-3. FI-02: per-tenant knowledge bases versus a shared index with tenant filters. Decision needed from the architect and security before year 1.
+3. FI-02: per-client knowledge bases versus a shared index with client filters. Decision needed from the architect and security before year 1.
