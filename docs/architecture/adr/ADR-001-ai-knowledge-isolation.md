@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposed |
+| **Status** | Superseded by ADR-032 (architecture v2) |
 | **Date** | 6 December 2026 |
 | **Owner** | Enterprise architect |
 
@@ -39,3 +39,4 @@ Demo loads two clients, so two knowledge bases.
 | Version | Date | Change |
 |---|---|---|
 | v1 | 6 Dec 2026 | First version |
+| v2 | 6 Dec 2026 | Superseded by ADR-032 |

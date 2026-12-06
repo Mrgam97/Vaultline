@@ -27,9 +27,9 @@ Requirements: `docs/requirements/` (latest version). Architecture, ADRs and depl
 - **Language:** TypeScript everywhere (Node 20+), managed with pnpm workspaces.
 - **Front ends:** two separate Next.js apps hosted on AWS Amplify.
 - **API:** API Gateway + Lambda, with Cognito JWT authorisers and Powertools for AWS Lambda (logging, tracing).
-- **Chat service:** a long-running service on Amazon ECS on Fargate behind an Application Load Balancer (ADR-010), with read-only tools that call the API using the caller's token.
+- **Chat service:** a long-running service on Amazon ECS on Fargate behind an Application Load Balancer (ADR-028), with read-only tools that call the API using the caller's token.
 - **Data:** Aurora PostgreSQL (Row-Level Security) with Drizzle ORM or plain SQL migrations, and S3 with one bucket per client.
-- **AI:** Amazon Bedrock, using the Claude model, Knowledge Bases (one per client, plus a server-side client filter) and Guardrails.
+- **AI:** Amazon Bedrock, using the Claude model, Knowledge Bases on Aurora pgvector (one per client, each with its own table and credentials, plus a server-side client filter; ADR-032) and Guardrails.
 - **Infrastructure:** Terraform modules with one `tfvars` file per profile (ADR-024), with GitHub Actions deploying through OIDC.
 - **Tests:** Vitest for unit tests, Playwright for end-to-end tests, and a dedicated isolation suite.
 

@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Version** | v4 (supersedes v3). See the change history at the end |
+| **Version** | v4 (supersedes v3). **Superseded by v5.** See the change history at the end |
 | **Sources** | `docs/architecture/2026-11-24_ea-review-requirements-v1.md` · `docs/security/2026-11-24_vaultline-security-review_v1.md` |
 | **Date** | 6 December 2026 |
 | **Owner** | Product owner |

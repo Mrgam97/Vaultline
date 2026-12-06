@@ -1,5 +1,7 @@
 # Vaultline – Deployment Profiles v1
 
+> **Superseded by architecture v2** (`2026-12-06_vaultline-architecture_v2.md`). Section 3 is replaced by the production-versus-demo table in architecture v2, section 6. Kept for history.
+
 > **Fictional company for training purposes.** All data is simulated.
 >
 > **Designed for production, built by me, deployed on demand for demonstration.**
@@ -9,7 +11,7 @@
 | **Version** | v1 |
 | **Date** | 6 December 2026 |
 | **Owner** | Enterprise architect |
-| **Status** | Draft for review |
+| **Status** | Superseded by architecture v2 |
 | **Decisions** | D-10 (design for production, deploy on demand), D-13 (Terraform) |
 | **Requirements** | INF-14, INF-21, INF-22, NFR-25, NFR-32, NFR-33, SR-26, SR-33, RG-08 |
 
