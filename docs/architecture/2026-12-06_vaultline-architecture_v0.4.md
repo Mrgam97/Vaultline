@@ -1,5 +1,7 @@
 # Vaultline – Architecture v0.4: DFDs and HLD
 
+> **Superseded by architecture v2** (`2026-12-06_vaultline-architecture_v2.md`). This includes DFD Level 0 v0.2, DFD Level 1 v0.2 and HLD v0.4 in `diagrams/`; their v2 replacements are listed in architecture v2. Kept for history.
+
 > **Fictional company for training purposes.** All data is simulated.
 >
 > **Designed for production, built by me, deployed on demand for demonstration.** The diagrams show the production design; it is documented, not run.
@@ -8,7 +10,7 @@
 |---|---|
 | **Owner** | Enterprise architect |
 | **Date** | 6 December 2026 |
-| **Status** | Draft for review |
+| **Status** | Superseded by architecture v2 |
 | **Version** | v0.4 (DFDs v0.2, HLD v0.4) |
 | **Inputs** | Requirements v4, secure design review v1.1, HLD v0.2 and v0.3 |
 | **Tailoring** | Small product: DFD Level 0, DFD Level 1, one HLD, component table, ADRs, deployment profiles |

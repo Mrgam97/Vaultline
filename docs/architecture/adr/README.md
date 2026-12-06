@@ -4,7 +4,7 @@
 
 | ADR | Title | Status |
 |---|---|---|
-| [ADR-001](ADR-001-ai-knowledge-isolation.md) | AI knowledge isolation | Proposed |
+| [ADR-001](ADR-001-ai-knowledge-isolation.md) | AI knowledge isolation | Superseded by ADR-032 |
 | [ADR-002](ADR-002-data-layer-client-lock.md) | Data-layer client lock | Proposed |
 | [ADR-003](ADR-003-certificate-generation-and-signing.md) | Certificate generation and signing | Proposed (blocked by AS-14) |
 | [ADR-004](ADR-004-deployment-profiles-and-cost.md) | Deployment profiles and cost | Proposed |
@@ -13,7 +13,7 @@
 | [ADR-007](ADR-007-edge-protection.md) | Edge protection | Proposed |
 | [ADR-008](ADR-008-web-front-ends.md) | Web front ends | Proposed |
 | [ADR-009](ADR-009-request-response-apis.md) | Request/response APIs | Proposed |
-| [ADR-010](ADR-010-chat-service-platform.md) | Chat service platform | Accepted (D-14) |
+| [ADR-010](ADR-010-chat-service-platform.md) | Chat service platform | Superseded by ADR-028 |
 | [ADR-011](ADR-011-event-driven-processing.md) | Event-driven processing | Proposed |
 | [ADR-012](ADR-012-asynchronous-work.md) | Asynchronous work | Proposed |
 | [ADR-013](ADR-013-streaming-ingestion.md) | Streaming ingestion | Proposed |
@@ -31,5 +31,11 @@
 | [ADR-025](ADR-025-delivery-pipeline.md) | Delivery pipeline | Proposed |
 | [ADR-026](ADR-026-staff-portal-access.md) | Staff portal access | Proposed |
 | [ADR-027](ADR-027-account-structure.md) | Account structure | Proposed |
+| [ADR-028](ADR-028-container-platform.md) | Container platform for the chat service | Accepted (D-14) |
+| [ADR-029](ADR-029-live-updates.md) | Live updates | Accepted (D-16): not adopted |
+| [ADR-030](ADR-030-response-streaming.md) | Response streaming | Proposed (D-19) |
+| [ADR-031](ADR-031-chat-orchestration.md) | Chat orchestration | Proposed (D-19) |
+| [ADR-032](ADR-032-vector-store-and-knowledge-isolation.md) | Vector store and knowledge isolation | Proposed (D-17) |
+| [ADR-033](ADR-033-model-and-embeddings-region.md) | Model and embeddings region | Proposed (D-18) |
 
-Proposed ADRs become Accepted when the user agrees them. Accepted: ADR-010 (D-14), ADR-024 (D-13).
+Proposed ADRs become Accepted when the user agrees them. Accepted: ADR-024 (D-13), ADR-028 (D-14), ADR-029 (D-16). Superseded: ADR-001 (by ADR-032), ADR-010 (by ADR-028).

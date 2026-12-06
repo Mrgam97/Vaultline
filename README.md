@@ -61,7 +61,7 @@ flowchart LR
         va["Verified Access: staff portal"]
     end
 
-    subgraph client_zone["Per-client zone: one client at a time"]
+    subgraph client_zone["TB-07 Per-client zone: one client at a time"]
         api["Client API: API Gateway and Lambda"]
         db[("Aurora PostgreSQL with RLS")]
         s3[("S3 bucket and KMS key per client")]
@@ -69,13 +69,16 @@ flowchart LR
         q[("SQS FIFO per client")]
     end
 
-    subgraph ai_zone["AI zone"]
-        chat["Chat service: ECS on Fargate"]
-        kb[("Knowledge base per client")]
-        llm["Bedrock model and Guardrails"]
+    subgraph ai_zone["TB-06 AI zone"]
+        chat["Chat service: ECS on Fargate, read-only tools"]
+        kb[("Knowledge base per client: own vector table")]
     end
 
-    subgraph staff_zone["Staff path"]
+    subgraph model_zone["TB-11 AI model service"]
+        llm["Bedrock model, Guardrails, embeddings"]
+    end
+
+    subgraph staff_zone["TB-08 Staff cross-client path"]
         sas["Staff access service: JIT, four-eyes"]
     end
 
@@ -107,9 +110,10 @@ flowchart LR
     style client_zone fill:#FFFFFF,stroke:#DC2626,stroke-dasharray:6 4,color:#991B1B
     style ai_zone fill:#FFFFFF,stroke:#DC2626,stroke-dasharray:6 4,color:#991B1B
     style staff_zone fill:#FFFFFF,stroke:#DC2626,stroke-dasharray:6 4,color:#991B1B
+    style model_zone fill:#FFFFFF,stroke:#DC2626,stroke-dasharray:6 4,color:#991B1B
 ```
 
-Full diagrams: [HLD v0.4](docs/architecture/diagrams/Vaultline_HLD_v0.4.png), [DFD Level 0](docs/architecture/diagrams/Vaultline_DFD_L0_v0.2.png), [DFD Level 1](docs/architecture/diagrams/Vaultline_DFD_L1_v0.2.png).
+Full diagrams ([architecture v2](docs/architecture/2026-12-06_vaultline-architecture_v2.md)): [HLD runtime](docs/architecture/diagrams/Vaultline_HLD_runtime_v2.png), [DFD Level 0](docs/architecture/diagrams/Vaultline_DFD_L0_v2.png), [DFD Level 1](docs/architecture/diagrams/Vaultline_DFD_L1_v2.png), [DFD Level 2: AI assistant](docs/architecture/diagrams/Vaultline_DFD_L2_assistant_v2.png), [DFD Level 2: document ingestion](docs/architecture/diagrams/Vaultline_DFD_L2_ingestion_v2.png).
 
 ## Technology
 
@@ -118,13 +122,13 @@ One platform per kind of workload; each choice has an ADR in [docs/architecture/
 | Workload | Technology | Why | ADR |
 |---|---|---|---|
 | Request/response APIs | API Gateway and AWS Lambda | Short, spiky requests; no idle cost | ADR-009 |
-| Long-running chat service | Amazon ECS on Fargate | Streams answers, runs a tool loop, keeps warm connections | ADR-010 |
+| Long-running chat service | Amazon ECS on Fargate | Streams answers, runs a tool loop, keeps warm connections | ADR-028 |
 | Event-driven processing | AWS Lambda and EventBridge | Document intake, certificate PDFs, notifications | ADR-011 |
 | Asynchronous work | Amazon SQS FIFO | Approvals, hand-offs and reminders, grouped per client | ADR-012 |
 | Relational data | Aurora PostgreSQL Serverless v2 | Policy lifecycle and records, with Row-Level Security | ADR-014, ADR-002 |
 | Documents | Amazon S3 with a KMS key per client | Separate storage and keys per client | ADR-015 |
 | AI model and screening | Amazon Bedrock and Bedrock Guardrails | Managed model with input and output screening | ADR-017 |
-| AI knowledge | Bedrock Knowledge Base per client | Retrieval limited to one client | ADR-001 |
+| AI knowledge | Bedrock Knowledge Bases on Aurora pgvector, one per client with its own table and credentials | Retrieval limited to one client, with a second lock | ADR-032 |
 | Identity | Amazon Cognito (two pools) | Separate client and staff sign-in with MFA | ADR-006 |
 | Audit | CloudTrail, Firehose, S3 Object Lock | Append-only, outside application control | ADR-021 |
 | Infrastructure | Terraform, one `tfvars` file per profile | Same modules for every environment | ADR-024 |
@@ -260,11 +264,11 @@ flowchart LR
 | Showcase | Static site and recording; no live system or data | None |
 | Local | Runs on a laptop; identity from the demo account | None |
 
-Details: [deployment profiles](docs/architecture/2026-12-06_vaultline-deployment-profiles_v1.md) and [demo plan](docs/demo/2026-12-06_vaultline-demo-plan_v1.md). Cloud resources are never created or destroyed without the owner's go for that run.
+Details: [deployment profiles](docs/architecture/2026-12-06_vaultline-architecture_v2.md#6-deployment-profiles-production-versus-demo) and [demo plan](docs/demo/2026-12-06_vaultline-demo-plan_v1.md). Cloud resources are never created or destroyed without the owner's go for that run.
 
 ## Requirements
 
-From [requirements v4](docs/requirements/2026-12-06_vaultline-requirements_v4.md). Most items are Draft or Open until the remaining assumptions are agreed.
+From [requirements v5](docs/requirements/2026-12-06_vaultline-requirements_v5.md). Most items are Draft or Open until the remaining assumptions are agreed.
 
 | Type | Count | Examples |
 |---|---|---|
@@ -273,18 +277,18 @@ From [requirements v4](docs/requirements/2026-12-06_vaultline-requirements_v4.md
 | Non-functional | 33 | NFR-01 zero cross-client reads; NFR-04 standard certificate within 60 seconds |
 | Infrastructure needs | 23 | INF-14 deployment profiles; INF-23 container platform for the chat service |
 | Security | 38 | SR-03 database second lock; SR-33 same security in every profile |
-| Decisions | 15 | D-10 design for production, deploy on demand; D-14 ECS on Fargate |
-| Architecture decisions | 27 | ADR-001 AI knowledge isolation; ADR-024 Terraform |
+| Decisions | 19 | D-10 design for production, deploy on demand; D-17 per-client knowledge base |
+| Architecture decisions | 33 (2 superseded) | ADR-032 vector store and knowledge isolation; ADR-024 Terraform |
 | Risks | 12 | R-01 cross-client exposure; R-12 assistant tool misuse |
 
 ## Delivery
 
 | Stage | Method | Status |
 |---|---|---|
-| Requirements | Product owner process aligned to TOGAF requirements management | v4, draft, not signed off |
-| Architecture | TOGAF ADM, tailored for a single product | DFDs v0.2, HLD v0.4, 27 ADRs, draft |
+| Requirements | Product owner process aligned to TOGAF requirements management | v5, draft, not signed off |
+| Architecture | TOGAF ADM, tailored for a single product | Architecture v2: DFDs Level 0 to 2, runtime HLD, 33 ADRs, draft |
 | Security design | STRIDE, LINDDUN, OWASP LLM Top 10, MITRE ATLAS | Review v1.1, not signed off |
-| Backlog | Jira, Given/When/Then acceptance criteria | Earlier backlog in Jira; v4 backlog follows security sign-off |
+| Backlog | Jira, Given/When/Then acceptance criteria | Earlier backlog in Jira; backlog for v5 follows security sign-off |
 | Build 1 | Sign-in with four roles, policy dashboard, chatbot | Built in a separate workspace; not yet in this repository |
 | Infrastructure | Terraform modules, one settings file per profile | Not started |
 | Demo deployment | On demand, destroyed after each demo | Not yet deployed |
@@ -294,10 +298,10 @@ From [requirements v4](docs/requirements/2026-12-06_vaultline-requirements_v4.md
 
 ```text
 docs/
-  requirements/      requirements v1 to v4
+  requirements/      requirements v1 to v5
   architecture/      architecture note, deployment profiles, ADRs, reviews
-    adr/             ADR-001 to ADR-027
-    diagrams/        DFD Level 0 and 1, HLD (.drawio and .png)
+    adr/             ADR-001 to ADR-033
+    diagrams/        DFD Level 0, 1 and 2, HLD (.drawio and .png)
   security/          secure design reviews v1 and v1.1
   demo/              demo plan
 tools/

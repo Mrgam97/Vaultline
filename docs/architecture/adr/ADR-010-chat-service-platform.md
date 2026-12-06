@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Status** | Accepted (D-14) |
+| **Status** | Superseded by ADR-028 (architecture v2) |
 | **Date** | 6 December 2026 |
 | **Owner** | Enterprise architect |
 
@@ -39,3 +39,4 @@ Demo runs one task of the smallest size.
 | Version | Date | Change |
 |---|---|---|
 | v1 | 6 Dec 2026 | First version |
+| v2 | 6 Dec 2026 | Superseded by ADR-028 |
