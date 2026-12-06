@@ -1,6 +1,8 @@
 # Vaultline – Secure Design Review v1.1
 
 > **Fictional company for training purposes.** All data is simulated. Attacks are described only as far as needed to justify controls.
+>
+> **Designed for production, built by me, deployed on demand for demonstration.**
 
 | | |
 |---|---|
