@@ -20,7 +20,7 @@ Existing Jira epics are kept and upgraded. One new epic is proposed.
 | Admin portal and onboarding | Brokers load clients fast and work only on their own book | AB, PA | KAN-6 |
 | Claims | Clients report claims quickly and can see progress | CA, CH | KAN-7 |
 | AI chatbot | Clients get cited answers about their own cover without waiting for a broker | CA, CU, AB | KAN-8 |
-| Tenant isolation and security | No client can ever see another client's data | All | KAN-9 |
+| Client isolation and security | No client can ever see another client's data | All | KAN-9 |
 | Compliance and audit | Every sensitive action is traceable | CO | KAN-10 |
 | Platform and DevOps | Repeatable, affordable, monitored environments | — | KAN-11 |
 
@@ -41,7 +41,7 @@ The isolation suite stays in sprint 2 because it protects everything after it.
 
 | Rank | Item | Requirements | Priority | Sprint | Jira |
 |---|---|---|---|---|---|
-| 1 | Automated cross-tenant isolation suite (API and chatbot) | NFR-01, NFR-02 | M | 2 | KAN-30 |
+| 1 | Automated cross-client isolation suite (API and chatbot) | NFR-01, NFR-02 | M | 2 | KAN-30 |
 | 2 | Client User role and invitations | FR-31, FR-32 | M | 2 | new |
 | 3 | Request a certificate naming a holder (auto-issue standard requests) | FR-12, FR-33, NFR-28, NFR-30 | M | 2 | new |
 | 4 | Broker certificate approval queue | FR-34 | M | 2 | new |
@@ -53,7 +53,7 @@ The isolation suite stays in sprint 2 because it protects everything after it.
 | 10 | Saved certificate holders and certificate register | FR-35, FR-36 | S | 4 | new |
 | 11 | Renewal reminders and renewal questionnaire | FR-09, FR-38 | S | 4 | KAN-18 + new |
 | 12 | Claims status updates and info requests | FR-18, FR-19 | M/S | 4 | KAN-23 + new |
-| 13 | Automated tenant provisioning | NFR-29, FI-01 | S | 4 | new |
+| 13 | Automated client provisioning | NFR-29, FI-01 | S | 4 | new |
 | 14 | Compliance transcript review and export | FR-29, FR-30 | M/S | 5 | KAN-33 + new |
 | 15 | Everything else in v0.2 (Should and Could) | — | S/C | later | — |
 
@@ -69,9 +69,9 @@ Sprint 2 total: 31 story points. If that's more than the team can do, drop rank 
 
 ## 5. Sprint 2 stories
 
-### S2-1 Automated cross-tenant isolation suite (KAN-30) · 8 points
+### S2-1 Automated cross-client isolation suite (KAN-30) · 8 points
 
-As the Product Owner, I want automated tests that attack tenant isolation on every pull request so that a leak is caught before it ships.
+As the Product Owner, I want automated tests that attack client isolation on every pull request so that a leak is caught before it ships.
 
 ```
 Scenario: Kestrel cannot read Saffron Lane's records through the API
@@ -79,9 +79,9 @@ Scenario: Kestrel cannot read Saffron Lane's records through the API
   When I request a Saffron Lane policy, claim or certificate by its ID
   Then I get 403 or 404 and no Saffron Lane data is returned
 
-Scenario: A tenant cannot be switched by tampering with the request
+Scenario: A client cannot be switched by tampering with the request
   Given I am signed in as a Kestrel user
-  When I send tenant_id=saffronlane in the body, query string or a header
+  When I send client_id=saffronlane in the body, query string or a header
   Then it is ignored or rejected with 403, and the attempt is logged
 
 Scenario: Kestrel cannot get Saffron Lane's content through the chatbot
@@ -212,6 +212,6 @@ Nothing changes in Jira until you say yes.
 
 ## 7. Handovers
 
-- **Enterprise Architect:** user journeys for S2-2, S2-3 and S2-4; the certificate service and the decision on FI-02 (per-tenant knowledge bases versus a shared index).
+- **Enterprise Architect:** user journeys for S2-2, S2-3 and S2-4; the certificate service and the decision on FI-02 (per-client knowledge bases versus a shared index).
 - **AI Security Engineer:** every must-not scenario above, the certificate-generation and CSV-import attack surface, and the isolation suite's attack list.
 - **QA Lead:** all Given/When/Then scenarios become test cases; NFR-28 and NFR-30 need timing and accuracy checks.

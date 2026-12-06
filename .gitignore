@@ -42,3 +42,7 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Per-profile Terraform settings are committed (D-13). They must never contain secrets;
+# secrets live in AWS Secrets Manager.
+!infra/environments/*.tfvars
